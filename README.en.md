@@ -4,9 +4,10 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
 [![Claude Code 2.1.150](https://img.shields.io/badge/Claude_Code-2.1.150-D97757?style=flat-square)](./LAUNCH.md)
-[![OpenCV Headless](https://img.shields.io/badge/OpenCV-4.9%2B_Headless-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
+[![Built with Gemini 4 Hydrogen](https://img.shields.io/badge/Built_with-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
+[![OpenCV 4.9+](https://img.shields.io/badge/OpenCV-4.9%2B-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)
-[![CI Gate](https://img.shields.io/badge/CI-AST_%26_Clean--Room_Gate-16A34A?style=flat-square)](./.github/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/AI-Nikitka93/miniweb-osint-detective-harness/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/AI-Nikitka93/miniweb-osint-detective-harness/actions/workflows/ci.yml)
 
 Autonomous, reproducible OSINT investigative harness engineered for solving cases inside the isolated parallel web environment of the "Mini-Web — Window into Another Internet" hackathon (`http://hahaton.cloudpark.site/`). Combines a deterministic Python CLI toolkit, computer-vision portrait and visual-artifact matching, specialized subagents, a reproducible launch contract in [`LAUNCH.md`](./LAUNCH.md), and the verified Case #1 evidentiary report in [`RESULT.md`](./RESULT.md).
 
@@ -31,7 +32,7 @@ The Mini-Web environment simulates a live distributed web characterized by trans
 Investigations execute as a `0 + 6` phase state machine coordinated by the lead agent ([`CLAUDE.md`](./CLAUDE.md), skill [`SKILL.md`](./.claude/skills/miniweb-detective/SKILL.md)). Pixel-level inspection of contact sheets, boarding passes, hotel partner cards, and GPS start pins is delegated to [`visual-analyst.md`](./.claude/agents/visual-analyst.md), while exclusive date-window testing, namesake elimination, and `HTTP 200` link auditing are enforced by [`evidence-auditor.md`](./.claude/agents/evidence-auditor.md).
 
 <details>
-<summary>Investigation Pipeline and Tool Routing Diagram (Mermaid C4 / Flow)</summary>
+<summary>Investigation Pipeline and Tool Routing Diagram (Mermaid Flowchart)</summary>
 
 ```mermaid
 flowchart TD
@@ -53,7 +54,7 @@ Install dependencies and configure credentials (Linux / macOS):
 ```bash
 pip install -r requirements.txt
 cp .env.example .env
-export MINIW_API_KEY="<ваш_токен>"
+export MINIW_API_KEY="<your_token>"
 ```
 
 Install dependencies and configure credentials (Windows PowerShell):
@@ -61,7 +62,7 @@ Install dependencies and configure credentials (Windows PowerShell):
 ```powershell
 pip install -r requirements.txt
 Copy-Item .env.example .env
-$env:MINIW_API_KEY = "<ваш_токен>"
+$env:MINIW_API_KEY = "<your_token>"
 ```
 
 Launch the autonomous detective agent as specified in [`LAUNCH.md`](./LAUNCH.md):
@@ -126,6 +127,7 @@ Documentation follows the **Diátaxis** architecture so the root README function
 - Credential isolation, dependency hygiene, and private vulnerability disclosure procedures are specified in [`SECURITY.md`](./SECURITY.md).
 - Software citation metadata is provided in [`CITATION.cff`](./CITATION.cff).
 - Released under the MIT License — see [`LICENSE`](./LICENSE) for full terms.
+- Harness architecture, CLI toolkit, and case investigation were engineered with **Gemini 4 Hydrogen**.
 
 ---
 *Architected & Packaged by [AI_Nikitka](https://t.me/Ai_nikitka93)*

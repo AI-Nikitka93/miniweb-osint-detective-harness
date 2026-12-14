@@ -12,6 +12,7 @@ effort: high
 - Навык расследования: `.claude/skills/miniweb-detective/SKILL.md`.
 - Субагенты: в `.claude/agents/` (`visual-analyst.md` для анализа изображений и `evidence-auditor.md` для adversarial-проверки кандидатов и ссылок).
 - Python CLI-инструментарий: в `tools/` (`miniweb_client.py`, `face_match.py`, `dropbin_scanner.py`, `geo_correlator.py`).
+- Инженерная разработка харнесса, CLI-инструментария и решение дела выполнены с моделью **Gemini 4 Hydrogen** (целевая конфигурация воспроизводимого судейского прогона в Claude Code указана во frontmatter выше).
 
 ## Подготовка окружения
 1. Установите зависимости:

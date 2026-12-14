@@ -4,9 +4,10 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
 [![Claude Code 2.1.150](https://img.shields.io/badge/Claude_Code-2.1.150-D97757?style=flat-square)](./LAUNCH.md)
-[![OpenCV Headless](https://img.shields.io/badge/OpenCV-4.9%2B_Headless-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
+[![Built with Gemini 4 Hydrogen](https://img.shields.io/badge/Built_with-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
+[![OpenCV 4.9+](https://img.shields.io/badge/OpenCV-4.9%2B-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)
-[![CI Gate](https://img.shields.io/badge/CI-AST_%26_Clean--Room_Gate-16A34A?style=flat-square)](./.github/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/AI-Nikitka93/miniweb-osint-detective-harness/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/AI-Nikitka93/miniweb-osint-detective-harness/actions/workflows/ci.yml)
 
 Автономный воспроизводимый OSINT-харнесс для расследования дел в изолированном параллельном вебе проекта «Мини-веб — окно в другой интернет» (`http://hahaton.cloudpark.site/`). Включает детерминированный Python CLI-инструментарий, систему компьютерного зрения для сопоставления портретов и визуальных артефактов, специализированных субагентов, спецификацию запуска [`LAUNCH.md`](./LAUNCH.md) и верифицированный отчёт по Делу № 1 в [`RESULT.md`](./RESULT.md).
 
@@ -31,7 +32,7 @@
 Расследование организовано как детерминированный автомат из фазы `0` и `6` операционных фаз под управлением ведущего агента ([`CLAUDE.md`](./CLAUDE.md), навык [`SKILL.md`](./.claude/skills/miniweb-detective/SKILL.md)). Визуальный разбор контакт-листов, посадочных талонов, карточек отелей и стартовых меток GPS делегируется субагенту [`visual-analyst.md`](./.claude/agents/visual-analyst.md), а финальная проверка эксклюзивных окон дат, тёзок и `HTTP 200` — враждебному аудитору [`evidence-auditor.md`](./.claude/agents/evidence-auditor.md).
 
 <details>
-<summary>Схема конвейера расследования и маршрутизации инструментов (Mermaid C4 / Flow)</summary>
+<summary>Схема конвейера расследования и маршрутизации инструментов (Mermaid Flowchart)</summary>
 
 ```mermaid
 flowchart TD
@@ -126,6 +127,7 @@ python -X utf8 -m tools.miniweb_client check-urls --from-file RESULT.md
 - Политика изоляции токенов, фиксации зависимостей и ответственного раскрытия уязвимостей приведена в [`SECURITY.md`](./SECURITY.md).
 - Метаданные для научного и инженерного цитирования оформлены в [`CITATION.cff`](./CITATION.cff).
 - Проект распространяется на условиях лицензии MIT — полный текст см. в [`LICENSE`](./LICENSE).
+- Харнесс, CLI-инструментарий и расследование выполнены с моделью **Gemini 4 Hydrogen**.
 
 ---
 *Architected & Packaged by [AI_Nikitka](https://t.me/Ai_nikitka93)*
