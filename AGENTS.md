@@ -16,7 +16,7 @@ Use the Python CLI toolkit in `tools/` (run with `python -X utf8 -m tools.<modul
 4. `python -X utf8 -m tools.geo_correlator flight|fitness-day|athlete|profile` — airport `/tablo/YYYY-MM-DD/` resolver, PaceNotes/StrideLog daily tracker & GPS map downloader, and full paginated social profile extractor.
 
 Read `.agents/skills/miniweb-detective/SKILL.md` before starting an investigation.
-Delegate visual contact-sheet/image audits to `.agents/agents/visual-analyst.md` and final logic/decoy audits to `.agents/agents/evidence-auditor.md` when subagents are enabled.
+Delegate visual contact-sheet/image audits to `.agents/agents/visual-analyst.md` and final logic/decoy audits to `.agents/agents/evidence-auditor.md` when subagents are enabled (register via `define_subagent` using those prompt files and run with `invoke_subagent`).
 
 ## Mandatory Investigation Methodology (0 + 6 Phases)
 0. **Read Case Brief (Unauthenticated):** First run `python -X utf8 -m tools.miniweb_client case-brief` to fetch `http://hahaton.cloudpark.site/` without the Bearer token (the authenticated root page shows only the search UI) and extract the exact case question and deliverable rules.

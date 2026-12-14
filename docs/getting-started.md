@@ -6,7 +6,7 @@
 
 - Python `3.10` или новее (`3.11+` рекомендуется).
 - Пакеты компьютерного зрения и матричных вычислений из [`requirements.txt`](../requirements.txt): `opencv-python-headless>=4.9.0`, `numpy>=1.26.0`, `pillow>=10.2.0`.
-- Установленный Google Antigravity версии `1.5.25` (CLI `agy` или IDE с моделью **Gemini 4 Hydrogen**, читающие `AGENTS.md` и `.agents/`).
+- Установленный Google Antigravity версии `2.40.0` (CLI `agy` или IDE с моделью **Gemini 4 Hydrogen**, читающие `AGENTS.md` и `.agents/`).
 - Персональный Bearer-токен от бота `@ai_agents_minsk_hahaton_bot`.
 
 ## 2. Установка и передача ключа

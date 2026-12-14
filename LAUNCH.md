@@ -1,6 +1,6 @@
 ---
 harness: Google Antigravity
-version: 1.5.25
+version: 2.40.0
 model: Gemini 4 Hydrogen
 effort: high
 ---
@@ -25,7 +25,7 @@ effort: high
    *(В Windows PowerShell: `$env:MINIW_API_KEY = "<ваш_токен>"`.)*
 
 ## Запуск
-1. Перейдите в корень репозитория и запустите Google Antigravity CLI (либо откройте репозиторий в Google Antigravity IDE с моделью **Gemini 4 Hydrogen**, `effort: high`):
+1. Откройте корень репозитория в **Google Antigravity `2.40.0`** (модель **Gemini 4 Hydrogen**, `effort: high`) либо запустите из корня репозитория Antigravity CLI:
    ```bash
    agy --effort high
    ```

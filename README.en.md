@@ -3,7 +3,7 @@
 [Русский](./README.md) | **English**
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
-[![Antigravity 1.5.25](https://img.shields.io/badge/Antigravity-1.5.25-0F172A?style=flat-square)](./LAUNCH.md)
+[![Antigravity 2.40.0](https://img.shields.io/badge/Antigravity-2.40.0-0F172A?style=flat-square)](./LAUNCH.md)
 [![Model: Gemini 4 Hydrogen](https://img.shields.io/badge/Model-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
 [![OpenCV 4.9+](https://img.shields.io/badge/OpenCV-4.9%2B-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)

@@ -10,7 +10,7 @@
 - concurrency_ceiling: `<= 4` concurrent HTTP workers with exponential backoff on `429, 500, 502, 503, 504`.
 
 ## Repository Entrypoints
-- [LAUNCH.md](./LAUNCH.md): Reproducible execution contract (`harness: Google Antigravity`, `version: 1.5.25`, `model: Gemini 4 Hydrogen`, `effort: high`).
+- [LAUNCH.md](./LAUNCH.md): Reproducible execution contract (`harness: Google Antigravity`, `version: 2.40.0`, `model: Gemini 4 Hydrogen`, `effort: high`).
 - [AGENTS.md](./AGENTS.md): System instructions, agent invariants, and `0 + 6` phase investigative state machine.
 - [.agents/skills/miniweb-detective/SKILL.md](./.agents/skills/miniweb-detective/SKILL.md): Search quirks (`AND -> OR` silent fallback), visual traps, `.example` teaser normalization, transliteration table, and CLI playbook.
 - [.agents/agents/visual-analyst.md](./.agents/agents/visual-analyst.md): Forensic pixel reader for contact sheets, boarding passes, hotel cards, Dropbin crops, and GPS start pins.
