@@ -40,7 +40,7 @@ def translit_ru_to_latin(text: str) -> str:
 
 
 def match_masked_pattern(full_name: str, masked_pattern: str) -> bool:
-    """Check whether full_name matches a hotel leak mask such as 'O***** S********'."""
+    """Check whether full_name matches a hotel leak mask such as 'A**** B******'."""
     latin_name = full_name if full_name.isascii() else translit_ru_to_latin(full_name)
     name_parts = [p for p in re.split(r"\s+", latin_name.strip()) if p]
     mask_parts = [p for p in re.split(r"\s+", masked_pattern.strip()) if p]
@@ -79,9 +79,17 @@ def find_city_hotels(client: MiniWebClient, city_query: str) -> list[dict[str, o
             break
 
     hotels: list[dict[str, object]] = []
+    ascii_tokens = [
+        tok.lower()
+        for tok in re.split(r"\s+", city_query.strip())
+        if tok.isascii() and len(tok) >= 3 and tok.lower() != "hotel"
+    ]
     for root in hotel_roots:
         cinfo = client.extract_page(root + "contacts/")
         rinfo = client.extract_page(root)
+        haystack = f"{rinfo.get('title', '')} {rinfo.get('text', '')}".lower()
+        if ascii_tokens and not all(tok in haystack for tok in ascii_tokens):
+            continue
         hotels.append(
             {
                 "url": root,
@@ -150,12 +158,15 @@ def fetch_dropbin_image(
     fid_or_url: str,
     out_path: str | Path,
 ) -> Path:
-    """Download the full export image from a Dropbin share ID or URL."""
-    url = (
-        fid_or_url
-        if fid_or_url.startswith("http")
-        else f"http://dropbin.hahaton.cloudpark.site/f/{fid_or_url.strip('/')}/"
-    )
+    """Download the full export image from a Dropbin share ID, .example link, or URL."""
+    cleaned = fid_or_url.strip()
+    m_fid = re.search(r"/f/([A-Za-z0-9_-]+)", cleaned)
+    if m_fid:
+        url = f"http://dropbin.hahaton.cloudpark.site/f/{m_fid.group(1)}/"
+    elif cleaned.startswith("http"):
+        url = cleaned.replace("dropbin.example", "dropbin.hahaton.cloudpark.site")
+    else:
+        url = f"http://dropbin.hahaton.cloudpark.site/f/{cleaned.strip('/')}/"
     info = client.extract_page(url)
     images = [str(u) for u in info["images"]]  # type: ignore[arg-type]
     if info["status"] != 200 or not images:
@@ -192,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_hotels = sub.add_parser("hotels", help="Discover hotels by city and inspect /contacts/")
-    p_hotels.add_argument("city", help="City query, e.g. 'Sao Paulo'")
+    p_hotels.add_argument("city", help="City query, e.g. 'Lisbon'")
 
     p_leaks = sub.add_parser("leaks", help="Find darknet leaks and teaser/Dropbin images for a property ID")
     p_leaks.add_argument("property_id", help="Booking property ID (e.g. AA1234)")

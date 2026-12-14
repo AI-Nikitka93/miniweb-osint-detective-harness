@@ -226,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     p_fd = sub.add_parser("fitness-day", help="Scan PaceNotes/StrideLog days across a date range")
     p_fd.add_argument("date_start", help="YYYY-MM-DD")
     p_fd.add_argument("date_end", help="YYYY-MM-DD")
-    p_fd.add_argument("--mask", help="Optional masked name filter (e.g. 'R***** C*******')")
+    p_fd.add_argument("--mask", help="Optional masked name filter (e.g. 'A**** B******')")
 
     p_ath = sub.add_parser("athlete", help="Inspect an athlete profile and download GPS maps")
     p_ath.add_argument("athlete_url")

@@ -15,7 +15,10 @@ Use this skill whenever investigating a case on `http://hahaton.cloudpark.site/`
 - Rate limits: keep workers `<= 3–4`. The `MiniWebClient` handles `429`/`5xx` exponential backoff automatically.
 
 ## 2. Visual Traps & World Archetypes
-- **Two Darknet Leak Table Styles:** Dropbin hotel guest exports appear in both dark-background monospace and light-background proportional fonts, and some tilted exports clip 1–3 leftmost characters. Always build zoomed crops (`tools.dropbin_scanner zoom`) for asterisk-count verification.
+- **Two Darknet Leak Table Styles & `.example` Teaser Links:**
+  - Darknet forum threads (`podval`, `chernyi-khod`) embed a sample image whose bottom line reads `full: dropbin.example/f/<fid>` (using the `.example` placeholder domain). Pass `<fid>` (or `dropbin.example/f/<fid>`) to `python -X utf8 -m tools.dropbin_scanner fetch-dropbin <fid> <out.jpg>` to download the full table from `http://dropbin.hahaton.cloudpark.site/f/<fid>/`.
+  - Dropbin hotel guest exports appear in both dark-background monospace and light-background proportional fonts, and some tilted exports clip 1–3 leftmost characters. Always build zoomed crops (`tools.dropbin_scanner zoom`) for asterisk-count verification.
+- **Foreign Hotel Language vs Cyrillic Tablo Cities:** Airport departure boards may display foreign destinations in Cyrillic, while international hotel websites are indexed in English. Search directly for the exact Latin hotel name read from a lobby plaque (`miniweb_client search "<Hotel Name>" --exact`), or pass the English city name to `dropbin_scanner hotels "<City>"`.
 - **Hidden/Alt Social Accounts:** Targets often maintain an alias account on another social network (`krug-druzei`, `okoshko`, `druzia-riadom`) using a non-face avatar (café, gym, park). To catch an alias:
   1. Grab a clear 320x320 portrait of the person of interest (or crop from news/event photos).
   2. Scan `/den/YYYY-MM-DD/` on the anniversary/event/trip date across all social networks with `python -X utf8 -m tools.face_match scan-date`.
@@ -55,7 +58,7 @@ python -X utf8 -m tools.dropbin_scanner fetch-dropbin <fid> ./work/leaks/<fid>.j
 python -X utf8 -m tools.dropbin_scanner zoom ./work/leaks/<fid>.jpg 0.15 0.40 ./work/zoom.png --scale 2
 
 # Scan fitness logs during stay window & inspect top athletes + social profiles
-python -X utf8 -m tools.geo_correlator fitness-day YYYY-MM-DD YYYY-MM-DD --mask "R***** C*******"
+python -X utf8 -m tools.geo_correlator fitness-day YYYY-MM-DD YYYY-MM-DD --mask "A**** B******"
 python -X utf8 -m tools.geo_correlator athlete http://pacenotes.hahaton.cloudpark.site/athlete/<id>/ --download-dir ./work/maps
 python -X utf8 -m tools.geo_correlator profile http://krug-druzei.hahaton.cloudpark.site/id<num>/ --download-dir ./work/social --sheet ./work/social_sheet.jpg
 

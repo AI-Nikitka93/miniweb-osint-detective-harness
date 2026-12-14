@@ -1,6 +1,6 @@
 ---
 harness: Claude Code
-version: 2.3.1
+version: 2.1.150
 model: claude-opus-4-6
 effort: high
 ---
