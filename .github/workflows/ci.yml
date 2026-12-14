@@ -66,5 +66,12 @@ jobs:
           assert "\t" not in fm, "Tabs forbidden in YAML frontmatter"
 
           assert not (root / ".env").exists(), ".env must never be committed"
-          print(f"Verified AST parity ({d_ru}), LAUNCH.md frontmatter, watermarks, and .env exclusion.")
+          for req_file in (
+              "AGENTS.md",
+              ".agents/skills/miniweb-detective/SKILL.md",
+              ".agents/agents/visual-analyst.md",
+              ".agents/agents/evidence-auditor.md",
+          ):
+              assert (root / req_file).is_file(), f"Missing native Antigravity file: {req_file}"
+          print(f"Verified AST parity ({d_ru}), LAUNCH.md frontmatter, Antigravity layout, watermarks, and .env exclusion.")
           PY

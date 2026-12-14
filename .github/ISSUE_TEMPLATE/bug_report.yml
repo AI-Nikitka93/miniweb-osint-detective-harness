@@ -25,8 +25,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Окружение (ОС, версия Python, версия Claude Code)
-      placeholder: "Windows 11 / Python 3.11 / Claude Code 2.1.150"
+      label: Окружение (ОС, версия Python, версия Antigravity)
+      placeholder: "Windows 11 / Python 3.11 / Antigravity 1.5.25"
     validations:
       required: true
   - type: checkboxes

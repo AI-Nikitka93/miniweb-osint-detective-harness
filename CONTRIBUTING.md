@@ -25,7 +25,7 @@ python -X utf8 -m tools.miniweb_client case-brief
    python -m py_compile tools/__init__.py tools/miniweb_client.py tools/face_match.py tools/dropbin_scanner.py tools/geo_correlator.py
    ```
 2. **Нулевая утечка секретов:** в индексе Git отсутствуют `.env`, реальные Bearer-токены и кэши ответов.
-3. **Clean-Room изоляция харнесса от ответа:** любые конкретные факты, имена, города, коды отелей, рейсы и маски Дела № 1 разрешены **только** в `RESULT.md`. Код `tools/`, системные промпты (`CLAUDE.md`, `AGENTS.md`, `.claude/`) и документация (`README*`, `docs/`, `llms.txt`) обязаны оставаться универсальными.
+3. **Clean-Room изоляция харнесса от ответа:** любые конкретные факты, имена, города, коды отелей, рейсы и маски Дела № 1 разрешены **только** в `RESULT.md`. Код `tools/`, системные промпты (`AGENTS.md`, `.agents/`) и документация (`README*`, `docs/`, `llms.txt`) обязаны оставаться универсальными.
 4. **100% AST-паритет двуязычных README:** массив уровней заголовков (`[H1, H2, ...]`) вне блоков кода в [`README.md`](./README.md) и [`README.en.md`](./README.en.md) обязан совпадать поэлементно; проверка выполняется автоматически в [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
 
 ## 3. Протокол коммитов (Decision Shadow Commit Protocol)

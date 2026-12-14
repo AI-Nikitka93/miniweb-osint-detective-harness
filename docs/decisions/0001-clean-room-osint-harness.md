@@ -35,13 +35,13 @@ decision-makers:
 - **Плюсы:** универсальный рендеринг JS и автоматическое распознавание текста с картинок.
 - **Минусы:** избыточная задержка и расход памяти (страницы Mini-Web представляют собой статический HTML без клиентского JS); тяжёлая установка бинарных пакетов браузера и весов OCR на судейской машине; OCR даёт ошибки на мелких звёздочках `******` в наклонных таблицах Dropbin и бесполезен для поиска лиц и сверки GPS-маркеров.
 
-### Вариант 3: Легковесный Python stdlib HTTP-клиент + OpenCV/Pillow CLI + специализированные субагенты Claude Code
+### Вариант 3: Легковесный Python stdlib HTTP-клиент + OpenCV/Pillow CLI + специализированные субагенты Google Antigravity (Gemini 4 Hydrogen)
 - **Плюсы:** мгновенная загрузка статического HTML через `urllib.request` с контролируемым пулом потоков и backoff; калиброванный `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) сканирует дневную ленту соцсети за ~60 секунд локально на CPU и собирает компактные контакт-листы; мультимодальная модель через субагента `visual-analyst` безошибочно читает увеличенные кропы таблиц, посадочные талоны и GPS-карты; субагент `evidence-auditor` проверяет отсев тёзок и `HTTP 200`.
-- **Минусы:** требует чёткой спецификации CLI-контрактов в `CLAUDE.md` и `SKILL.md`.
+- **Минусы:** требует чёткой спецификации CLI-контрактов в `AGENTS.md` и `SKILL.md`.
 
 ## Принятое решение
 
-Выбран **Вариант 3**: модульный пакет `tools/` (`miniweb_client.py`, `face_match.py`, `dropbin_scanner.py`, `geo_correlator.py`) в связке с системным контрактом `CLAUDE.md` / `AGENTS.md`, операционным навыком `.claude/skills/miniweb-detective/SKILL.md` и двумя субагентами (`.claude/agents/visual-analyst.md`, `.claude/agents/evidence-auditor.md`), дополненный жёстким правилом **Clean-Room Rule**.
+Выбран **Вариант 3**: модульный пакет `tools/` (`miniweb_client.py`, `face_match.py`, `dropbin_scanner.py`, `geo_correlator.py`) в связке с системным контрактом `AGENTS.md`, операционным навыком `.agents/skills/miniweb-detective/SKILL.md` и двумя субагентами (`.agents/agents/visual-analyst.md`, `.agents/agents/evidence-auditor.md`), дополненный жёстким правилом **Clean-Room Rule**.
 
 ## Последствия
 

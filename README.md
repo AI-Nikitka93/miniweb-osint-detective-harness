@@ -3,8 +3,8 @@
 **Русский** | [English](./README.en.md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
-[![Claude Code 2.1.150](https://img.shields.io/badge/Claude_Code-2.1.150-D97757?style=flat-square)](./LAUNCH.md)
-[![Built with Gemini 4 Hydrogen](https://img.shields.io/badge/Built_with-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
+[![Antigravity 1.5.25](https://img.shields.io/badge/Antigravity-1.5.25-0F172A?style=flat-square)](./LAUNCH.md)
+[![Model: Gemini 4 Hydrogen](https://img.shields.io/badge/Model-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
 [![OpenCV 4.9+](https://img.shields.io/badge/OpenCV-4.9%2B-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/AI-Nikitka93/miniweb-osint-detective-harness/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/AI-Nikitka93/miniweb-osint-detective-harness/actions/workflows/ci.yml)
@@ -22,14 +22,14 @@
 | Визуальная идентификация | Калиброванный многомасштабный `TM_CCOEFF_NORMED` по внутреннему кропу лица и `MAE`/`NCC`-сверка репостов по 3 соцсетям | [`tools/face_match.py`](./tools/face_match.py) |
 | Анализ даркнет-утечек | Нормализация `.example`-ссылок с картинок-тизеров, зум-кропы двухшрифтовых таблиц Dropbin, транслитерация масок имён | [`tools/dropbin_scanner.py`](./tools/dropbin_scanner.py) |
 | Гео- и трек-корреляция | Опрос табло всех аэропортов `/tablo/YYYY-MM-DD/`, пакетная выгрузка GPS-карт и контакт-листов за окно дат | [`tools/geo_correlator.py`](./tools/geo_correlator.py) |
-| Контроль целостности | Пакетная проверка `HTTP 200` для всех ссылок отчёта и Clean-Room запрет на чтение существующего `RESULT.md` | [`CLAUDE.md`](./CLAUDE.md), [`AGENTS.md`](./AGENTS.md) |
+| Контроль целостности | Пакетная проверка `HTTP 200` для всех ссылок отчёта и Clean-Room запрет на чтение существующего `RESULT.md` | [`AGENTS.md`](./AGENTS.md) |
 
 > [!IMPORTANT]
 > Для судейской проверки хакатона точка входа воспроизводимого запуска описана в [`LAUNCH.md`](./LAUNCH.md), а готовый ответ с полной цепочкой доказательств и исключением всех ложных кандидатов зафиксирован в [`RESULT.md`](./RESULT.md). В соответствии с правилом Clean-Room агент при новом прогоне игнорирует существующий `RESULT.md` и выводит все факты заново из живых HTTP-ответов.
 
 ## Архитектура и конвейер расследования
 
-Расследование организовано как детерминированный автомат из фазы `0` и `6` операционных фаз под управлением ведущего агента ([`CLAUDE.md`](./CLAUDE.md), навык [`SKILL.md`](./.claude/skills/miniweb-detective/SKILL.md)). Визуальный разбор контакт-листов, посадочных талонов, карточек отелей и стартовых меток GPS делегируется субагенту [`visual-analyst.md`](./.claude/agents/visual-analyst.md), а финальная проверка эксклюзивных окон дат, тёзок и `HTTP 200` — враждебному аудитору [`evidence-auditor.md`](./.claude/agents/evidence-auditor.md).
+Расследование организовано как детерминированный автомат из фазы `0` и `6` операционных фаз под управлением ведущего агента ([`AGENTS.md`](./AGENTS.md), навык [`SKILL.md`](./.agents/skills/miniweb-detective/SKILL.md)). Визуальный разбор контакт-листов, посадочных талонов, карточек отелей и стартовых меток GPS делегируется субагенту [`visual-analyst.md`](./.agents/agents/visual-analyst.md), а финальная проверка эксклюзивных окон дат, тёзок и `HTTP 200` — враждебному аудитору [`evidence-auditor.md`](./.agents/agents/evidence-auditor.md).
 
 <details>
 <summary>Схема конвейера расследования и маршрутизации инструментов (Mermaid Flowchart)</summary>
@@ -68,7 +68,7 @@ $env:MINIW_API_KEY = "<ваш_токен>"
 Воспроизводимый запуск автономного агента в соответствии с [`LAUNCH.md`](./LAUNCH.md):
 
 ```bash
-claude
+agy --effort high
 # Первый запрос агенту:
 # Реши дело № 1
 ```
@@ -113,8 +113,8 @@ python -X utf8 -m tools.miniweb_client check-urls --from-file RESULT.md
 |---|---|---|
 | [`LAUNCH.md`](./LAUNCH.md) | Reference (Launch Spec) | Машиночитаемый YAML frontmatter обвязки, версия модели, команда запуска и первый промпт |
 | [`RESULT.md`](./RESULT.md) | Deliverable Report | Итоговый ответ по Делу № 1, пошаговая доказательная цепочка из 36 верифицированных URL и таблица отсева тёзок |
-| [`CLAUDE.md`](./CLAUDE.md) / [`AGENTS.md`](./AGENTS.md) | System Contract | Системные инструкции ведущего агента, правило Clean-Room и инварианты фаз `0–6` |
-| [`.claude/skills/miniweb-detective/SKILL.md`](./.claude/skills/miniweb-detective/SKILL.md) | Operational Playbook | Специфика поисковика, ловушки визуальных артефактов, правила транслитерации и CLI-рецепты |
+| [`AGENTS.md`](./AGENTS.md) | System Contract | Системные инструкции ведущего агента, правило Clean-Room и инварианты фаз `0–6` |
+| [`.agents/skills/miniweb-detective/SKILL.md`](./.agents/skills/miniweb-detective/SKILL.md) | Operational Playbook | Специфика поисковика, ловушки визуальных артефактов, правила транслитерации и CLI-рецепты |
 | [`docs/getting-started.md`](./docs/getting-started.md) | Tutorial & How-To | Пошаговое развёртывание с нуля, примеры запуска всех CLI-модулей и устранение неполадок |
 | [`docs/architecture.md`](./docs/architecture.md) | Explanation | Архитектура модулей, математика калибровки `TM_CCOEFF_NORMED` и протокол взаимодействия субагентов |
 | [`docs/decisions/0001-clean-room-osint-harness.md`](./docs/decisions/0001-clean-room-osint-harness.md) | MADR 4.0.0 ADR | Архитектурное решение о выборе связки stdlib HTTP + OpenCV CLI + субагенты вместо тяжёлого браузерного стека |

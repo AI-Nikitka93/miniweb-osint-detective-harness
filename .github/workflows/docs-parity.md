@@ -6,7 +6,6 @@ on:
       - "README.md"
       - "README.en.md"
       - "docs/**"
-      - "CLAUDE.md"
       - "AGENTS.md"
       - "LAUNCH.md"
 permissions:

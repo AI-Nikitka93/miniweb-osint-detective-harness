@@ -1,6 +1,6 @@
 # Mini-Web OSINT Detective Harness — LLM Context Specification
 
-> Autonomous OSINT investigative harness for the Mini-Web parallel internet (`http://hahaton.cloudpark.site/`). Combines a rate-limit-safe Python CLI toolkit, multi-scale OpenCV portrait/scene matching, darknet Dropbin table inspection, geo/flight/fitness correlation, and specialized Claude Code subagents.
+> Autonomous OSINT investigative harness for the Mini-Web parallel internet (`http://hahaton.cloudpark.site/`). Combines a rate-limit-safe Python CLI toolkit, multi-scale OpenCV portrait/scene matching, darknet Dropbin table inspection, geo/flight/fitness correlation, and specialized Google Antigravity subagents (Gemini 4 Hydrogen).
 
 ## Core Invariants
 - auth_header: `Authorization: Bearer <token>` on all requests except `case-brief` (unauthenticated root landing page holds the case statement).
@@ -10,12 +10,11 @@
 - concurrency_ceiling: `<= 4` concurrent HTTP workers with exponential backoff on `429, 500, 502, 503, 504`.
 
 ## Repository Entrypoints
-- [LAUNCH.md](./LAUNCH.md): Reproducible execution contract (`harness: Claude Code`, `version: 2.1.150`, `model: claude-opus-4-6`, `effort: high`).
-- [CLAUDE.md](./CLAUDE.md): System instructions and `0 + 6` phase investigative state machine.
-- [AGENTS.md](./AGENTS.md): Cross-harness agent invariants.
-- [.claude/skills/miniweb-detective/SKILL.md](./.claude/skills/miniweb-detective/SKILL.md): Search quirks (`AND -> OR` silent fallback), visual traps, `.example` teaser normalization, transliteration table, and CLI playbook.
-- [.claude/agents/visual-analyst.md](./.claude/agents/visual-analyst.md): Forensic pixel reader for contact sheets, boarding passes, hotel cards, Dropbin crops, and GPS start pins.
-- [.claude/agents/evidence-auditor.md](./.claude/agents/evidence-auditor.md): Hostile red-team auditor enforcing decoy elimination, exclusive date-window testing, and `HTTP 200` checks.
+- [LAUNCH.md](./LAUNCH.md): Reproducible execution contract (`harness: Google Antigravity`, `version: 1.5.25`, `model: Gemini 4 Hydrogen`, `effort: high`).
+- [AGENTS.md](./AGENTS.md): System instructions, agent invariants, and `0 + 6` phase investigative state machine.
+- [.agents/skills/miniweb-detective/SKILL.md](./.agents/skills/miniweb-detective/SKILL.md): Search quirks (`AND -> OR` silent fallback), visual traps, `.example` teaser normalization, transliteration table, and CLI playbook.
+- [.agents/agents/visual-analyst.md](./.agents/agents/visual-analyst.md): Forensic pixel reader for contact sheets, boarding passes, hotel cards, Dropbin crops, and GPS start pins.
+- [.agents/agents/evidence-auditor.md](./.agents/agents/evidence-auditor.md): Hostile red-team auditor enforcing decoy elimination, exclusive date-window testing, and `HTTP 200` checks.
 - [docs/getting-started.md](./docs/getting-started.md): Setup tutorial, CLI recipes, and troubleshooting.
 - [docs/architecture.md](./docs/architecture.md): Subsystem architecture and OpenCV `TM_CCOEFF_NORMED` calibration.
 - [docs/decisions/0001-clean-room-osint-harness.md](./docs/decisions/0001-clean-room-osint-harness.md): MADR 4.0.0 Architectural Decision Record.

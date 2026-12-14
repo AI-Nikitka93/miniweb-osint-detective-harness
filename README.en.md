@@ -3,8 +3,8 @@
 [Русский](./README.md) | **English**
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
-[![Claude Code 2.1.150](https://img.shields.io/badge/Claude_Code-2.1.150-D97757?style=flat-square)](./LAUNCH.md)
-[![Built with Gemini 4 Hydrogen](https://img.shields.io/badge/Built_with-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
+[![Antigravity 1.5.25](https://img.shields.io/badge/Antigravity-1.5.25-0F172A?style=flat-square)](./LAUNCH.md)
+[![Model: Gemini 4 Hydrogen](https://img.shields.io/badge/Model-Gemini_4_Hydrogen-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](./LAUNCH.md)
 [![OpenCV 4.9+](https://img.shields.io/badge/OpenCV-4.9%2B-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](./tools/face_match.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](./LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/AI-Nikitka93/miniweb-osint-detective-harness/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/AI-Nikitka93/miniweb-osint-detective-harness/actions/workflows/ci.yml)
@@ -22,14 +22,14 @@ The Mini-Web environment simulates a live distributed web characterized by trans
 | Visual Identification | Calibrated multi-scale `TM_CCOEFF_NORMED` inner-face matching and `MAE`/`NCC` repost verification across 3 social networks | [`tools/face_match.py`](./tools/face_match.py) |
 | Darknet Leak Analysis | Automatic `.example` teaser URL normalization, dual-font Dropbin table zoom crops, Cyrillic-to-Latin masked-name solver | [`tools/dropbin_scanner.py`](./tools/dropbin_scanner.py) |
 | Geo & Activity Correlation | Departure board polling across all 12 `/tablo/YYYY-MM-DD/` airports, batch GPS map & contact-sheet export over stay windows | [`tools/geo_correlator.py`](./tools/geo_correlator.py) |
-| Evidentiary Integrity | Batch `HTTP 200` verification of all cited URLs and Clean-Room prohibition against reading pre-existing `RESULT.md` | [`CLAUDE.md`](./CLAUDE.md), [`AGENTS.md`](./AGENTS.md) |
+| Evidentiary Integrity | Batch `HTTP 200` verification of all cited URLs and Clean-Room prohibition against reading pre-existing `RESULT.md` | [`AGENTS.md`](./AGENTS.md) |
 
 > [!IMPORTANT]
 > For hackathon jury evaluation, the reproducible agent execution contract is defined in [`LAUNCH.md`](./LAUNCH.md), and the final Case #1 verdict with a complete evidence chain and decoy-elimination matrix is recorded in [`RESULT.md`](./RESULT.md). Under the Clean-Room Rule, any fresh agent run ignores pre-existing `RESULT.md` and derives every fact from live HTTP responses.
 
 ## Architecture and Investigation Pipeline
 
-Investigations execute as a `0 + 6` phase state machine coordinated by the lead agent ([`CLAUDE.md`](./CLAUDE.md), skill [`SKILL.md`](./.claude/skills/miniweb-detective/SKILL.md)). Pixel-level inspection of contact sheets, boarding passes, hotel partner cards, and GPS start pins is delegated to [`visual-analyst.md`](./.claude/agents/visual-analyst.md), while exclusive date-window testing, namesake elimination, and `HTTP 200` link auditing are enforced by [`evidence-auditor.md`](./.claude/agents/evidence-auditor.md).
+Investigations execute as a `0 + 6` phase state machine coordinated by the lead agent ([`AGENTS.md`](./AGENTS.md), skill [`SKILL.md`](./.agents/skills/miniweb-detective/SKILL.md)). Pixel-level inspection of contact sheets, boarding passes, hotel partner cards, and GPS start pins is delegated to [`visual-analyst.md`](./.agents/agents/visual-analyst.md), while exclusive date-window testing, namesake elimination, and `HTTP 200` link auditing are enforced by [`evidence-auditor.md`](./.agents/agents/evidence-auditor.md).
 
 <details>
 <summary>Investigation Pipeline and Tool Routing Diagram (Mermaid Flowchart)</summary>
@@ -68,7 +68,7 @@ $env:MINIW_API_KEY = "<your_token>"
 Launch the autonomous detective agent as specified in [`LAUNCH.md`](./LAUNCH.md):
 
 ```bash
-claude
+agy --effort high
 # First prompt to the agent:
 # Реши дело № 1
 ```
@@ -113,8 +113,8 @@ Documentation follows the **Diátaxis** architecture so the root README function
 |---|---|---|
 | [`LAUNCH.md`](./LAUNCH.md) | Reference (Launch Spec) | Machine-readable YAML frontmatter (`harness`, `version`, `model`, `effort`), launch command, and initial prompt |
 | [`RESULT.md`](./RESULT.md) | Deliverable Report | Final Case #1 answer, 6-step deductive proof across 36 verified HTTP 200 URLs, and decoy elimination matrix |
-| [`CLAUDE.md`](./CLAUDE.md) / [`AGENTS.md`](./AGENTS.md) | System Contract | Lead agent behavioral rules, Clean-Room constraint, and `0–6` phase methodology |
-| [`.claude/skills/miniweb-detective/SKILL.md`](./.claude/skills/miniweb-detective/SKILL.md) | Operational Playbook | Search-engine quirks, visual-artifact traps, Cyrillic-to-Latin transliteration rules, and CLI playbook |
+| [`AGENTS.md`](./AGENTS.md) | System Contract | Lead agent behavioral rules, Clean-Room constraint, and `0–6` phase methodology |
+| [`.agents/skills/miniweb-detective/SKILL.md`](./.agents/skills/miniweb-detective/SKILL.md) | Operational Playbook | Search-engine quirks, visual-artifact traps, Cyrillic-to-Latin transliteration rules, and CLI playbook |
 | [`docs/getting-started.md`](./docs/getting-started.md) | Tutorial & How-To | Step-by-step environment setup, standalone CLI execution recipes, and troubleshooting |
 | [`docs/architecture.md`](./docs/architecture.md) | Explanation | Subsystem internals, `TM_CCOEFF_NORMED` calibration design, and subagent orchestration protocol |
 | [`docs/decisions/0001-clean-room-osint-harness.md`](./docs/decisions/0001-clean-room-osint-harness.md) | MADR 4.0.0 ADR | Architectural Decision Record justifying stdlib HTTP + OpenCV CLI + subagents over heavy browser automation |

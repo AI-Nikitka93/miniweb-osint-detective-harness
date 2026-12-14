@@ -4,14 +4,14 @@
 
 ## 1. Декомпозиция системы и поток управления
 
-Харнесс разделяет детерминированный сбор данных (Python CLI в `tools/`) и когнитивную интерпретацию визуальных улик (LLM-субагенты в `.claude/agents/`). Это исключает две главные причины ошибок автономных агентов на больших графах страниц: галлюцинации по урезанным сниппетам поиска и переполнение контекстного окна сырым HTML.
+Харнесс разделяет детерминированный сбор данных (Python CLI в `tools/`) и когнитивную интерпретацию визуальных улик (LLM-субагенты в `.agents/agents/`). Это исключает две главные причины ошибок автономных агентов на больших графах страниц: галлюцинации по урезанным сниппетам поиска и переполнение контекстного окна сырым HTML.
 
 <details>
 <summary>Диаграмма взаимодействия агентов, CLI-модулей и сервисов Mini-Web (Mermaid Sequence)</summary>
 
 ```mermaid
 sequenceDiagram
-    participant Lead as "Lead Agent (CLAUDE.md)"
+    participant Lead as "Lead Agent (AGENTS.md)"
     participant CLI as "Python Toolkit (tools/*)"
     participant Web as "Mini-Web (*.hahaton.cloudpark.site)"
     participant Vis as "Subagent: visual-analyst"

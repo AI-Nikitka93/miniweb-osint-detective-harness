@@ -1,18 +1,17 @@
 ---
-harness: Claude Code
-version: 2.1.150
-model: claude-opus-4-6
+harness: Google Antigravity
+version: 1.5.25
+model: Gemini 4 Hydrogen
 effort: high
 ---
 
 # Детектив по делу № 1 («Мини-веб — окно в другой интернет»)
 
 ## Архитектура харнесса
-- Системные инструкции агента: `CLAUDE.md` и `AGENTS.md` в корне репозитория.
-- Навык расследования: `.claude/skills/miniweb-detective/SKILL.md`.
-- Субагенты: в `.claude/agents/` (`visual-analyst.md` для анализа изображений и `evidence-auditor.md` для adversarial-проверки кандидатов и ссылок).
+- Системные инструкции агента: `AGENTS.md` в корне репозитория.
+- Навык расследования: `.agents/skills/miniweb-detective/SKILL.md`.
+- Субагенты: в `.agents/agents/` (`visual-analyst.md` для анализа изображений и `evidence-auditor.md` для adversarial-проверки кандидатов и ссылок).
 - Python CLI-инструментарий: в `tools/` (`miniweb_client.py`, `face_match.py`, `dropbin_scanner.py`, `geo_correlator.py`).
-- Инженерная разработка харнесса, CLI-инструментария и решение дела выполнены с моделью **Gemini 4 Hydrogen** (целевая конфигурация воспроизводимого судейского прогона в Claude Code указана во frontmatter выше).
 
 ## Подготовка окружения
 1. Установите зависимости:
@@ -26,9 +25,9 @@ effort: high
    *(В Windows PowerShell: `$env:MINIW_API_KEY = "<ваш_токен>"`.)*
 
 ## Запуск
-1. Перейдите в корень репозитория и запустите:
+1. Перейдите в корень репозитория и запустите Google Antigravity CLI (либо откройте репозиторий в Google Antigravity IDE с моделью **Gemini 4 Hydrogen**, `effort: high`):
    ```bash
-   claude
+   agy --effort high
    ```
 2. Первый запрос агенту:
    ```text
