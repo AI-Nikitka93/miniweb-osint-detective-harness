@@ -69,6 +69,8 @@ def scan_fitness_days(
     date_start: str,
     date_end: str,
     mask: str | None = None,
+    download_dir: str | Path | None = None,
+    sheet_path: str | Path | None = None,
 ) -> list[dict[str, str]]:
     """Scan PaceNotes and StrideLog daily logs across a YYYY-MM-DD range."""
     import datetime as dt
@@ -100,6 +102,30 @@ def scan_fitness_days(
                     }
                 )
         cur += dt.timedelta(days=1)
+
+    if not download_dir and not sheet_path:
+        return hits
+
+    out_dir = Path(download_dir) if download_dir else Path(sheet_path).parent  # type: ignore[arg-type]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sheet_imgs: list[Path] = []
+    sheet_labels: list[str] = []
+    for item in hits:
+        ainfo = client.extract_page(item["activity_url"])
+        ath_links = [str(u) for u in ainfo["links"] if "/athlete/" in str(u)]  # type: ignore[arg-type]
+        item["athlete_url"] = ath_links[0] if ath_links else ""
+        item["summary"] = str(ainfo.get("text", ""))
+        imgs = [str(u) for u in ainfo["images"]]  # type: ignore[arg-type]
+        if imgs:
+            act_id = item["activity_url"].rstrip("/").split("/")[-1]
+            fn = out_dir / f"fit_{item['date']}_{act_id}.jpg"
+            client.download_image(imgs[0], fn)
+            item["map_path"] = str(fn)
+            sheet_imgs.append(fn)
+            sheet_labels.append(f"{item['date']} | {item['name']} | {act_id}")
+
+    if sheet_path and sheet_imgs:
+        build_contact_sheet(sheet_imgs, sheet_labels, sheet_path)
     return hits
 
 
@@ -227,6 +253,8 @@ def main(argv: list[str] | None = None) -> int:
     p_fd.add_argument("date_start", help="YYYY-MM-DD")
     p_fd.add_argument("date_end", help="YYYY-MM-DD")
     p_fd.add_argument("--mask", help="Optional masked name filter (e.g. 'A**** B******')")
+    p_fd.add_argument("--download-dir", help="Optional directory to download matched GPS maps")
+    p_fd.add_argument("--sheet", help="Optional contact sheet path for matched GPS maps")
 
     p_ath = sub.add_parser("athlete", help="Inspect an athlete profile and download GPS maps")
     p_ath.add_argument("athlete_url")
@@ -248,10 +276,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if hits else 1
 
     if args.cmd == "fitness-day":
-        hits = scan_fitness_days(client, args.date_start, args.date_end, mask=args.mask)
+        hits = scan_fitness_days(
+            client,
+            args.date_start,
+            args.date_end,
+            mask=args.mask,
+            download_dir=args.download_dir,
+            sheet_path=args.sheet,
+        )
         print(f"Fitness matches ({len(hits)}):")
         for h in hits:
-            print(f"  {h['date']} | {h['name']} | {h['activity_url']}")
+            extra = f" | athlete={h['athlete_url']}" if h.get("athlete_url") else ""
+            mp = f" | map={h['map_path']}" if h.get("map_path") else ""
+            print(f"  {h['date']} | {h['name']} | {h['activity_url']}{extra}{mp}")
         return 0
 
     if args.cmd == "athlete":

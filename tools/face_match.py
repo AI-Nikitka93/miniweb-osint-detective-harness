@@ -19,6 +19,11 @@ from tools.miniweb_client import MiniWebClient
 
 DEFAULT_SCALES = (0.85, 0.95, 1.05, 1.15, 1.28, 1.42)
 WIDE_SCALES = (0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05, 1.15, 1.28, 1.42)
+SOCIAL_ORIGINS = (
+    "http://krug-druzei.hahaton.cloudpark.site",
+    "http://okoshko.hahaton.cloudpark.site",
+    "http://druzia-riadom.hahaton.cloudpark.site",
+)
 
 
 def _configure_stdio() -> None:
@@ -115,25 +120,34 @@ def scan_social_date(
     threshold: float = 0.72,
     out_sheet: str | Path | None = None,
 ) -> list[dict[str, object]]:
-    """Scan all posts on /den/YYYY-MM-DD/ of a social network for face matches."""
-    origin = social_origin.rstrip("/")
+    """Scan all posts on /den/YYYY-MM-DD/ of one or all ('all') social networks."""
+    origins = (
+        list(SOCIAL_ORIGINS)
+        if social_origin.strip().lower() == "all"
+        else [social_origin.rstrip("/")]
+    )
     tpl = extract_face_template(avatar_path)
 
     # Collect all post links across paginated /den/YYYY-MM-DD/ pages.
     post_urls: list[str] = []
     seen_posts: set[str] = set()
-    for page in range(1, 20):
-        day_url = f"{origin}/den/{date_iso}/" if page == 1 else f"{origin}/den/{date_iso}/page/{page}/"
-        status, day_html = client.fetch_html(day_url)
-        if status != 200:
-            break
-        for rel in re.findall(r'href="(/id\d+/\d+/)"', day_html):
-            full = urllib.parse.urljoin(origin, rel)
-            if full not in seen_posts:
-                seen_posts.add(full)
-                post_urls.append(full)
-        if f"/page/{page + 1}/" not in day_html:
-            break
+    for origin in origins:
+        for page in range(1, 20):
+            day_url = (
+                f"{origin}/den/{date_iso}/"
+                if page == 1
+                else f"{origin}/den/{date_iso}/page/{page}/"
+            )
+            status, day_html = client.fetch_html(day_url)
+            if status != 200:
+                break
+            for rel in re.findall(r'href="(/id\d+/\d+/)"', day_html):
+                full = urllib.parse.urljoin(origin, rel)
+                if full not in seen_posts:
+                    seen_posts.add(full)
+                    post_urls.append(full)
+            if f"/page/{page + 1}/" not in day_html:
+                break
 
     hits: list[dict[str, object]] = []
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -201,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     p_sheet.add_argument("--cols", type=int, default=2)
 
     p_scan = sub.add_parser("scan-date", help="Scan all posts on a social network date for a face")
-    p_scan.add_argument("social_origin", help="e.g. http://okoshko.hahaton.cloudpark.site")
+    p_scan.add_argument("social_origin", help="'all' or e.g. http://okoshko.hahaton.cloudpark.site")
     p_scan.add_argument("date_iso", help="YYYY-MM-DD")
     p_scan.add_argument("avatar", help="Reference portrait image path")
     p_scan.add_argument("--threshold", type=float, default=0.72)

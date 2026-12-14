@@ -40,8 +40,8 @@ python -X utf8 -m tools.miniweb_client case-brief
 # Search & verify exact matches
 python -X utf8 -m tools.miniweb_client search "<query>" --max-pages 5 --exact
 
-# Scan a social network date for a portrait face match
-python -X utf8 -m tools.face_match scan-date http://okoshko.hahaton.cloudpark.site YYYY-MM-DD ref_avatar.jpg --out-sheet hits.jpg
+# Scan all 3 social networks on an event date for a portrait face match
+python -X utf8 -m tools.face_match scan-date all YYYY-MM-DD ref_avatar.jpg --out-sheet ./work/hits.jpg
 
 # Compare two suspected duplicate/reposted photos
 python -X utf8 -m tools.face_match compare img_a.jpg img_b.jpg
@@ -57,8 +57,8 @@ python -X utf8 -m tools.dropbin_scanner leaks <PROPERTY_ID> --download-dir ./wor
 python -X utf8 -m tools.dropbin_scanner fetch-dropbin <fid> ./work/leaks/<fid>.jpg
 python -X utf8 -m tools.dropbin_scanner zoom ./work/leaks/<fid>.jpg 0.15 0.40 ./work/zoom.png --scale 2
 
-# Scan fitness logs during stay window & inspect top athletes + social profiles
-python -X utf8 -m tools.geo_correlator fitness-day YYYY-MM-DD YYYY-MM-DD --mask "A**** B******"
+# Scan fitness logs during stay window, auto-download GPS maps + sheet, and inspect social profiles
+python -X utf8 -m tools.geo_correlator fitness-day YYYY-MM-DD YYYY-MM-DD --mask "A**** B******" --download-dir ./work/maps --sheet ./work/maps_sheet.jpg
 python -X utf8 -m tools.geo_correlator athlete http://pacenotes.hahaton.cloudpark.site/athlete/<id>/ --download-dir ./work/maps
 python -X utf8 -m tools.geo_correlator profile http://krug-druzei.hahaton.cloudpark.site/id<num>/ --download-dir ./work/social --sheet ./work/social_sheet.jpg
 

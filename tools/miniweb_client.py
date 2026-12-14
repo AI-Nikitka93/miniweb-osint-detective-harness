@@ -21,20 +21,48 @@ BASE_URL = "http://hahaton.cloudpark.site"
 RETRYABLE_CODES = {429, 500, 502, 503, 504}
 
 
+TOKEN_ENV_VARS = (
+    "MINIW_API_KEY",
+    "HACKATHON_TOKEN",
+    "MINIWEB_API_KEY",
+    "BEARER_TOKEN",
+    "API_KEY",
+)
+
+
+def _read_dotenv_token() -> str:
+    """Read token from a local .env file if present."""
+    repo_root = Path(__file__).resolve().parent.parent
+    for candidate in (Path.cwd() / ".env", repo_root / ".env"):
+        if not candidate.is_file():
+            continue
+        for raw_line in candidate.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.removeprefix("export ").strip()
+            val = val.strip().strip("\"'")
+            if key in TOKEN_ENV_VARS and val and val != "your_bearer_token_here":
+                return val
+    return ""
+
+
 def resolve_token(explicit_token: str | None = None) -> str:
-    """Resolve the Bearer token from argument or environment variables."""
-    token = (
-        explicit_token
-        or os.environ.get("MINIW_API_KEY")
-        or os.environ.get("HACKATHON_TOKEN")
-        or ""
-    ).strip()
-    if not token:
-        raise RuntimeError(
-            "Missing Mini-Web API token. Set MINIW_API_KEY (or HACKATHON_TOKEN) "
-            "in the environment or pass --token."
-        )
-    return token
+    """Resolve the Bearer token from CLI flag, environment variables, or .env."""
+    if explicit_token and explicit_token.strip():
+        return explicit_token.strip()
+    for var in TOKEN_ENV_VARS:
+        val = os.environ.get(var, "").strip()
+        if val and val != "your_bearer_token_here":
+            return val
+    dotenv_val = _read_dotenv_token()
+    if dotenv_val:
+        return dotenv_val
+    raise RuntimeError(
+        "Missing Mini-Web API token. Set MINIW_API_KEY (or copy .env.example to .env) "
+        "or pass --token."
+    )
 
 
 def _strip_tags(fragment: str) -> str:
