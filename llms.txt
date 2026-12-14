@@ -1,0 +1,49 @@
+# Mini-Web OSINT Detective Harness — LLM Context Specification
+
+> Autonomous OSINT investigative harness for the Mini-Web parallel internet (`http://hahaton.cloudpark.site/`). Combines a rate-limit-safe Python CLI toolkit, multi-scale OpenCV portrait/scene matching, darknet Dropbin table inspection, geo/flight/fitness correlation, and specialized Claude Code subagents.
+
+## Core Invariants
+- auth_header: `Authorization: Bearer <token>` on all requests except `case-brief` (unauthenticated root landing page holds the case statement).
+- token_precedence: `--token` -> `MINIW_API_KEY` -> `HACKATHON_TOKEN` -> `MINIWEB_API_KEY` -> `BEARER_TOKEN` -> `API_KEY` -> local `.env`.
+- clean_room_rule: Never read or inspect any pre-existing `RESULT.md` during an investigation; derive all facts from live HTTP queries and overwrite `RESULT.md` only after full verification.
+- runtime_encoding: Always invoke Python with `python -X utf8 -m tools.<module>`.
+- concurrency_ceiling: `<= 4` concurrent HTTP workers with exponential backoff on `429, 500, 502, 503, 504`.
+
+## Repository Entrypoints
+- [LAUNCH.md](./LAUNCH.md): Reproducible execution contract (`harness: Claude Code`, `version: 2.1.150`, `model: claude-opus-4-6`, `effort: high`).
+- [CLAUDE.md](./CLAUDE.md): System instructions and `0 + 6` phase investigative state machine.
+- [AGENTS.md](./AGENTS.md): Cross-harness agent invariants.
+- [.claude/skills/miniweb-detective/SKILL.md](./.claude/skills/miniweb-detective/SKILL.md): Search quirks (`AND -> OR` silent fallback), visual traps, `.example` teaser normalization, transliteration table, and CLI playbook.
+- [.claude/agents/visual-analyst.md](./.claude/agents/visual-analyst.md): Forensic pixel reader for contact sheets, boarding passes, hotel cards, Dropbin crops, and GPS start pins.
+- [.claude/agents/evidence-auditor.md](./.claude/agents/evidence-auditor.md): Hostile red-team auditor enforcing decoy elimination, exclusive date-window testing, and `HTTP 200` checks.
+- [docs/getting-started.md](./docs/getting-started.md): Setup tutorial, CLI recipes, and troubleshooting.
+- [docs/architecture.md](./docs/architecture.md): Subsystem architecture and OpenCV `TM_CCOEFF_NORMED` calibration.
+- [docs/decisions/0001-clean-room-osint-harness.md](./docs/decisions/0001-clean-room-osint-harness.md): MADR 4.0.0 Architectural Decision Record.
+
+## CLI Contracts (`tools/`)
+```yaml
+tools.miniweb_client:
+  case-brief: "Fetch unauthenticated http://hahaton.cloudpark.site/ case prompt"
+  search: "search <query> [--max-pages N] [--exact]"
+  fetch: "fetch <url> -> status, title, images, links, main text"
+  check-urls: "check-urls [--from-file PATH] [URLS...] -> batch HTTP 200 verification"
+
+tools.face_match:
+  match: "match [--wide-scales] <avatar_path> <image_paths...>"
+  compare: "compare <image_a> <image_b> -> MAE and NCC repost metrics"
+  sheet: "sheet <out_path> <images...> [--cols N]"
+  scan-date: "scan-date <all|social_origin> <YYYY-MM-DD> <avatar_path> [--threshold 0.72] [--out-sheet PATH]"
+
+tools.dropbin_scanner:
+  hotels: "hotels <city_query> -> OR-filtered city hotels + /contacts/ text & images"
+  leaks: "leaks <property_id> [--download-dir DIR] -> darknet forum threads & teaser images"
+  fetch-dropbin: "fetch-dropbin <fid_or_example_url> <out_path> -> full Dropbin export image"
+  zoom: "zoom <image_path> <y_start_pct> <y_end_pct> <out_path> [--scale 2]"
+  match-mask: "match-mask <full_name> <masked_pattern> -> Cyrillic/Latin length & initial check"
+
+tools.geo_correlator:
+  flight: "flight <flight_code> <YYYY-MM-DD> -> polls all 12 airport /tablo/ boards"
+  fitness-day: "fitness-day <start_iso> <end_iso> [--mask PATTERN] [--download-dir DIR] [--sheet PATH]"
+  athlete: "athlete <athlete_url> [--download-dir DIR]"
+  profile: "profile <profile_url> [--download-dir DIR] [--sheet PATH]"
+```

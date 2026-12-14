@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this OSINT agent harness or methodology, please cite it using the metadata below."
+title: "Mini-Web OSINT Detective Harness"
+type: software
+authors:
+  - alias: "AI_Nikitka"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+keywords:
+  - osint
+  - ai-agents
+  - computer-vision
+  - claude-code
+  - reproducible-research

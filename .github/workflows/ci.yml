@@ -1,0 +1,70 @@
+name: Harness Integrity & Docs AST Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Compile, AST Parity & Clean-Room Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python CLI modules
+        run: |
+          python -m py_compile tools/__init__.py tools/miniweb_client.py tools/face_match.py tools/dropbin_scanner.py tools/geo_correlator.py
+
+      - name: Validate LAUNCH.md, Bilingual README AST Parity & Secret Hygiene
+        run: |
+          python - <<'PY'
+          import pathlib, re
+
+          root = pathlib.Path(".")
+
+          def heading_depths(md_path: pathlib.Path) -> list[int]:
+              depths = []
+              in_fence = False
+              for line in md_path.read_text(encoding="utf-8").splitlines():
+                  stripped = line.strip()
+                  if stripped.startswith("```"):
+                      in_fence = not in_fence
+                      continue
+                  if not in_fence:
+                      m = re.match(r"^(#{1,6})\s+\S", line)
+                      if m:
+                          depths.append(len(m.group(1)))
+              return depths
+
+          ru = root / "README.md"
+          en = root / "README.en.md"
+          d_ru = heading_depths(ru)
+          d_en = heading_depths(en)
+          assert d_ru == d_en and len(d_ru) >= 6, f"AST mismatch: RU={d_ru} vs EN={d_en}"
+
+          watermark = "*Architected & Packaged by [AI_Nikitka](https://t.me/Ai_nikitka93)*"
+          for doc in (ru, en):
+              text = doc.read_text(encoding="utf-8").strip()
+              assert text.endswith(watermark), f"Missing mandatory watermark in {doc}"
+
+          launch = (root / "LAUNCH.md").read_text(encoding="utf-8")
+          assert launch.startswith("---\n") or launch.startswith("---\r\n"), "Invalid LAUNCH.md frontmatter start"
+          fm = launch.split("---")[1]
+          for req_key in ("harness:", "version:", "model:", "effort:"):
+              assert req_key in fm, f"Missing {req_key} in LAUNCH.md frontmatter"
+          assert "\t" not in fm, "Tabs forbidden in YAML frontmatter"
+
+          assert not (root / ".env").exists(), ".env must never be committed"
+          print(f"Verified AST parity ({d_ru}), LAUNCH.md frontmatter, watermarks, and .env exclusion.")
+          PY

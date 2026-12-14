@@ -1,0 +1,38 @@
+name: Bug Report
+description: Сообщить об ошибке в CLI-инструментарии, документации или воспроизводимости харнесса
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Перед отправкой убедитесь, что вы **удалили** значения `MINIW_API_KEY` / Bearer-токенов из логов терминала.
+  - type: textarea
+    id: command
+    attributes:
+      label: Команда и шаги воспроизведения
+      description: Укажите точную команду запуска (например, `python -X utf8 -m tools.miniweb_client ...`).
+      placeholder: "python -X utf8 -m tools.dropbin_scanner ..."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Фактический вывод / Traceback
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Окружение (ОС, версия Python, версия Claude Code)
+      placeholder: "Windows 11 / Python 3.11 / Claude Code 2.1.150"
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Проверка безопасности
+      options:
+        - label: Я подтверждаю, что лог не содержит персональных API-ключей и секретов.
+          required: true

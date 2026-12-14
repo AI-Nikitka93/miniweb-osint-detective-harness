@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Уязвимость безопасности / Утечка ключа"
+    url: "https://t.me/Ai_nikitka93"
+    about: "Не публикуйте уязвимости и токены в открытых Issues — используйте приватный канал согласно SECURITY.md."

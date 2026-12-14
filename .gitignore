@@ -1,5 +1,6 @@
 .env
 .cache/
+.github_backup/
 __pycache__/
 *.pyc
 *.pyo
